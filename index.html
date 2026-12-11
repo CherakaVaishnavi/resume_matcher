@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ResumeRocket – AI Resume Builder 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.21/mammoth.browser.min.js"></script>
+<script>
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+</script>
+</head>
+<body>
+
+<!-- ===================== LANDING / ONBOARDING ===================== -->
+<div id="landingScreen" class="screen active">
+  <div class="landing-bg">
+    <div class="landing-orb orb1"></div>
+    <div class="landing-orb orb2"></div>
+    <div class="landing-orb orb3"></div>
+  </div>
+  <nav class="landing-nav">
+    <div class="logo-mark">🚀 <span>ResumeRocket</span></div>
+    <div class="nav-links">
+      <a href="#" onclick="startFresh()">Build New Resume</a>
+      <a href="#" onclick="showUploadFlow()">Upload & Enhance</a>
+    </div>
+  </nav>
+  <div class="landing-hero">
+    <div class="hero-badge">✦ AI-Powered • ATS-Optimized • 2025 Standards</div>
+    <h1>Build a Resume That<br/><span class="gradient-text">Actually Gets Interviews</span></h1>
+    <p class="hero-sub">98% of Fortune 500 companies use ATS software. Our AI analyzes every parameter that matters in 2025 — from keyword density to formatting compliance — and rewrites your resume to beat the bots and impress humans.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">99.7%</span><span class="stat-label">of recruiters use keyword filters</span></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-num">75%</span><span class="stat-label">of resumes never reach a human</span></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-num">6–7s</span><span class="stat-label">avg recruiter attention per resume</span></div>
+    </div>
+    <div class="hero-ctas">
+      <button class="cta-primary" onclick="showUploadFlow()">📤 Upload My Resume</button>
+      <button class="cta-secondary" onclick="startFresh()">✏️ Build from Scratch</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== UPLOAD FLOW ===================== -->
+<div id="uploadScreen" class="screen">
+  <!-- Aurora animated background -->
+  <canvas id="uploadCanvas" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
+
+  <div class="upload-header" style="position:relative;z-index:2;">
+    <button class="back-link" onclick="goToLanding()">← Back</button>
+    <div class="logo-mark small">🚀 ResumeRocket</div>
+  </div>
+
+  <!-- Split layout -->
+  <div class="upload-split" style="position:relative;z-index:2;">
+
+    <!-- LEFT: Visual storytelling panel -->
+    <div class="upload-left">
+      <div class="upload-steps upload-steps-left">
+        <div class="ustep active" id="ustep1"><span class="unum">1</span> Upload</div>
+        <div class="ustep-line"></div>
+        <div class="ustep" id="ustep2"><span class="unum">2</span> Analyzing</div>
+        <div class="ustep-line"></div>
+        <div class="ustep" id="ustep3"><span class="unum">3</span> Done</div>
+      </div>
+
+      <h2 class="upload-hero-title">Your Resume.<br/><span class="gradient-text">Supercharged.</span></h2>
+      <p class="upload-hero-sub">Drop your file and our AI instantly extracts, audits, and optimizes every line for 2025 ATS standards.</p>
+
+      <!-- Animated feature cards -->
+      <div class="upload-features">
+        <div class="uf-card" style="animation-delay:0s">
+          <span class="uf-icon">⚡</span>
+          <div><strong>Instant Parsing</strong><span>PDF, DOCX &amp; TXT extracted in seconds</span></div>
+        </div>
+        <div class="uf-card" style="animation-delay:0.15s">
+          <span class="uf-icon">🤖</span>
+          <div><strong>AI ATS Audit</strong><span>20+ factors checked against 2025 standards</span></div>
+        </div>
+        <div class="uf-card" style="animation-delay:0.3s">
+          <span class="uf-icon">✏️</span>
+          <div><strong>Live DOCX Editor</strong><span>Edit your original layout directly in-browser</span></div>
+        </div>
+        <div class="uf-card" style="animation-delay:0.45s">
+          <span class="uf-icon">📊</span>
+          <div><strong>Score Breakdown</strong><span>Keywords, impact &amp; formatting scores</span></div>
+        </div>
+      </div>
+
+      <!-- Animated live stats -->
+      <div class="upload-stats">
+        <div class="us-stat"><span class="us-num" data-target="98">0</span><span class="us-pct">%</span><span class="us-lbl">ATS pass rate</span></div>
+        <div class="us-div"></div>
+        <div class="us-stat"><span class="us-num" data-target="3">0</span><span class="us-pct">x</span><span class="us-lbl">more interviews</span></div>
+        <div class="us-div"></div>
+        <div class="us-stat"><span class="us-num" data-target="20">0</span><span class="us-pct">s</span><span class="us-lbl">avg. parse time</span></div>
+      </div>
+
+      <!-- Floating resume mockup -->
+      <div class="upload-mockup" aria-hidden="true">
+        <div class="mock-card">
+          <div class="mock-name"></div>
+          <div class="mock-contact"></div>
+          <div class="mock-line w80"></div>
+          <div class="mock-line w60"></div>
+          <div class="mock-section"></div>
+          <div class="mock-line w90"></div>
+          <div class="mock-line w70"></div>
+          <div class="mock-line w80"></div>
+          <div class="mock-section"></div>
+          <div class="mock-line w50"></div>
+          <div class="mock-line w65"></div>
+          <div class="ats-badge-mock">✓ ATS Score: <strong>94</strong></div>
+        </div>
+        <div class="mock-glow"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Upload form -->
+    <div class="upload-right">
+      <!-- Step 1: Upload -->
+      <div id="uploadStep1">
+        <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()" ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropFile(event)">
+          <div class="dz-rings">
+            <div class="dz-ring r1"></div>
+            <div class="dz-ring r2"></div>
+            <div class="dz-ring r3"></div>
+          </div>
+          <div class="dz-icon">📄</div>
+          <div class="dz-title">Drop your resume here</div>
+          <div class="dz-sub">Supports PDF, DOCX, TXT • Max 10MB</div>
+          <button class="dz-btn">Choose File</button>
+          <input type="file" id="fileInput" accept=".pdf,.docx,.txt" style="display:none" onchange="handleFileSelect(event)"/>
+        </div>
+
+        <!-- Upload Success State -->
+        <div id="uploadSuccess" style="display:none" class="upload-success-panel">
+          <div class="us-icon">✓</div>
+          <div class="us-content">
+             <h3 id="usFileName">resume.pdf</h3>
+             <p id="usFileSize">1.1 MB</p>
+          </div>
+          <button class="analyze-btn" onclick="analyzeUploadedResume()">🤖 Analyze with AI →</button>
+        </div>
+
+        <div class="upload-or" id="uploadOr"><span>OR</span></div>
+        <div class="paste-area" id="pasteArea">
+          <label>Paste Resume Text Directly (Optional)</label>
+          <textarea id="pasteText" rows="6" placeholder="Paste your resume content here...&#10;&#10;John Doe&#10;Software Engineer | john@email.com | LinkedIn | GitHub&#10;&#10;EXPERIENCE&#10;Software Engineer @ Company (2022-Present)&#10;• Built X that improved Y by Z%..."></textarea>
+          <button class="analyze-btn" onclick="analyzeUploadedResume()">🤖 Analyze Text →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Analyzing -->
+      <div id="uploadStep2" style="display:none">
+        <div class="analyzing-screen">
+          <div class="ai-spinner"></div>
+          <h2>AI is Analyzing Your Resume</h2>
+          <div class="analysis-steps" id="analysisStepsList">
+            <div class="astep" id="as1">⏳ Parsing resume structure...</div>
+            <div class="astep" id="as2">⏳ Checking ATS compatibility...</div>
+            <div class="astep" id="as3">⏳ Evaluating keyword density...</div>
+            <div class="astep" id="as4">⏳ Scoring impact statements...</div>
+            <div class="astep" id="as5">⏳ Generating AI recommendations...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== MAIN APP ===================== -->
+<div id="appScreen" class="screen">
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <span class="logo">🚀 <span>ResumeRocket</span></span>
+    </div>
+    <div class="topbar-center">
+      <button class="mode-btn active" id="editorModeBtn" onclick="setMode('editor')">✏️ Editor</button>
+      <button class="mode-btn" id="previewModeBtn" onclick="setMode('preview')">👁 Preview</button>
+    </div>
+    <div class="topbar-right">
+      <div class="ats-pill" id="atsPill">
+        <span class="ats-score-num" id="atsScoreNum">72</span>
+        <span class="ats-score-lbl">ATS Score</span>
+      </div>
+      <button class="undo-btn" title="Undo" onclick="undoChange()">↩</button>
+      <button class="undo-btn" title="Redo" onclick="redoChange()">↪</button>
+      <button class="download-btn" onclick="downloadPDF()">⬇ Download PDF</button>
+    </div>
+  </div>
+
+  <div class="autosave-indicator" id="autosaveIndicator">
+    <div class="autosave-dot"></div> Saved
+  </div>
+
+  <div class="app-wrapper">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <button class="back-btn" onclick="showDashboard()">← All<br/>Resumes</button>
+      <div class="sidebar-divider"></div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" id="nav-edit" onclick="switchTab('edit')">
+          <span class="nav-icon">📄</span><span>Edit</span>
+        </button>
+        <button class="nav-item" id="nav-customize" onclick="switchTab('customize')">
+          <span class="nav-icon">🎨</span><span>Style</span>
+        </button>
+        <button class="nav-item" id="nav-ai" onclick="switchTab('ai')">
+          <span class="nav-icon">🤖</span><span>AI Chat</span>
+          <span class="nav-badge" id="aiBadge" style="display:none">!</span>
+        </button>
+        <button class="nav-item" id="nav-ats" onclick="switchTab('ats')">
+          <span class="nav-icon">📊</span><span>ATS</span>
+          <span class="nav-badge warning" id="atsBadge">3</span>
+        </button>
+        <button class="nav-item" id="nav-optimize" onclick="switchTab('optimize')">
+          <span class="nav-icon">🎯</span><span>Job Fit</span>
+        </button>
+        <button class="nav-item" id="nav-check" onclick="switchTab('check')">
+          <span class="nav-icon">✅</span><span>Checklist</span>
+        </button>
+        <button class="nav-item" id="nav-cover" onclick="switchTab('cover')">
+          <span class="nav-icon">✉️</span><span>Cover</span>
+        </button>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-bottom">
+        <button class="nav-item small" onclick="alert('Join our Telegram!')"><span class="nav-icon">✈️</span><span>Telegram</span></button>
+        <button class="nav-item small" onclick="alert('Thank you!')"><span class="nav-icon">🐛</span><span>Bug</span></button>
+      </div>
+    </aside>
+
+    <!-- MAIN PANEL -->
+    <main class="main-panel" id="mainPanel">
+
+      <!-- ===== EDIT CONTENT TAB ===== -->
+      <div class="tab-content active" id="tab-edit">
+        <div class="panel-header">
+          <h1>Edit Content</h1>
+          <button class="add-section-btn" onclick="openAddSection()">+ Add Section</button>
+          <button class="icon-btn" onclick="collapseAll()" title="Collapse all">⇔</button>
+        </div>
+
+        <div class="sections-list" id="sectionsList">
+
+          <!-- PERSONAL INFO -->
+          <div class="section-card pinned" data-section="personal">
+            <div class="section-header open" onclick="toggleSection(this)">
+              <span class="section-icon">👤</span>
+              <span class="section-title">Personal Information</span>
+              <span class="section-hint">Required</span>
+              <span class="chevron">▴</span>
+            </div>
+            <div class="section-body open">
+              <div class="form-grid">
+                <div class="form-group"><label>Full Name <span class="req">*</span></label><input type="text" id="pi-name" placeholder="John Doe" oninput="updatePreview()"/></div>
+                <div class="form-group"><label>Target Job Title <span class="req">*</span></label><input type="text" id="pi-title" placeholder="Software Engineer" oninput="updatePreview()"/><span class="field-tip">💡 Match exactly to job postings for ATS</span></div>
+                <div class="form-group"><label>Email <span class="req">*</span></label><input type="email" id="pi-email" placeholder="john@email.com" oninput="updatePreview()"/></div>
+                <div class="form-group"><label>Phone <span class="req">*</span></label><input type="tel" id="pi-phone" placeholder="+91 XXXXX XXXXX" oninput="updatePreview()"/></div>
+                <div class="form-group"><label>LinkedIn URL</label><input type="text" id="pi-linkedin" placeholder="linkedin.com/in/yourname" oninput="updatePreview()"/></div>
+                <div class="form-group"><label>GitHub / Portfolio</label><input type="text" id="pi-github" placeholder="github.com/yourname" oninput="updatePreview()"/></div>
+                <div class="form-group"><label>Location</label><input type="text" id="pi-location" placeholder="City, Country" oninput="updatePreview()"/></div>
+                <div class="form-group"><label>Remote Preference</label>
+                  <select id="pi-remote" onchange="updatePreview()">
+                    <option value="">Not specified</option>
+                    <option value="Open to Remote">Open to Remote</option>
+                    <option value="Remote Only">Remote Only</option>
+                    <option value="Hybrid">Hybrid</option>
+                    <option value="On-site">On-site</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROFESSIONAL SUMMARY -->
+          <div class="section-card pinned" data-section="summary">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-icon">📝</span>
+              <span class="section-title">Professional Summary</span>
+              <span class="section-hint ats-tip">ATS Priority</span>
+              <span class="chevron">▾</span>
+            </div>
+            <div class="section-body">
+              <div class="ai-assist-bar">
+                <span>✦ AI can write this for you</span>
+                <button onclick="aiWriteSummary()">Generate Summary</button>
+              </div>
+              <textarea id="ps-summary" rows="5" placeholder="3–5 sentence summary. Lead with your years of experience and specialization, then your strongest achievement, then your next career direction.&#10;&#10;Example: Results-driven Software Engineer with 3+ years of experience in embedded systems and IoT development. Delivered a full-stack scholarship platform serving 5,000+ students. Seeking to leverage expertise in Python and C++ in a high-impact engineering role." oninput="updatePreview(); updateSummaryCount()"></textarea>
+              <div class="char-count"><span id="summaryCount">0</span>/500 chars — Ideal: 150–300</div>
+            </div>
+          </div>
+
+          <!-- WORK EXPERIENCE -->
+          <div class="section-card draggable" draggable="true" data-section="experience">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="drag-handle">⠿</span>
+              <span class="section-icon">💼</span>
+              <span class="section-title">Work Experience</span>
+              <div class="section-actions">
+                <button class="del-btn" onclick="deleteSection(this)">🗑</button>
+                <span class="sep">|</span>
+                <span class="chevron">▾</span>
+              </div>
+            </div>
+            <div class="section-body" id="experienceEntries">
+              <div class="entry-block" id="exp-0">
+                <div class="entry-header">
+                  <span class="entry-num">Experience #1</span>
+                  <button class="remove-entry-btn" onclick="removeEntry(this)">✕</button>
+                </div>
+                <div class="form-grid">
+                  <div class="form-group"><label>Job Title</label><input type="text" placeholder="Software Engineer" oninput="updatePreview()"/></div>
+                  <div class="form-group"><label>Company</label><input type="text" placeholder="Company Name" oninput="updatePreview()"/></div>
+                  <div class="form-group"><label>Start Date</label><input type="text" placeholder="Jan 2022" oninput="updatePreview()"/></div>
+                  <div class="form-group"><label>End Date</label><input type="text" placeholder="Present" oninput="updatePreview()"/></div>
+                  <div class="form-group"><label>Location</label><input type="text" placeholder="City or Remote" oninput="updatePreview()"/></div>
+                </div>
+                <div class="form-group mt8">
+                  <label>Bullet Points <span class="field-tip">💡 Start with action verbs. Quantify results.</span></label>
+                  <div class="bullets-editor" id="bullets-exp-0"></div>
+                  <button class="add-bullet-btn" onclick="addBullet('exp-0')">+ Add Bullet</button>
+                </div>
+                <button class="ai-bullet-btn" onclick="aiSuggestBullets('exp-0')">✦ AI: Improve These Bullets</button>
+              </div>
+              <button class="add-entry-btn" onclick="addExperienceEntry()">+ Add Work Experience</button>
+            </div>
+          </div>
+
+          <!-- EDUCATION -->
+          <div class="section-card draggable" draggable="true" data-section="education">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="drag-handle">⠿</span>
+              <span class="section-icon">🎓</span>
+              <span class="section-title">Education</span>
+              <div class="section-actions">
+                <button class="del-btn" onclick="deleteSection(this)">🗑</button>
+                <span class="sep">|</span><span class="chevron">▾</span>
+              </div>
+            </div>
+            <div class="section-body" id="educationEntries">
+              <div class="entry-block">
+                <div class="entry-header"><span class="entry-num">Education #1</span><button class="remove-entry-btn" onclick="removeEntry(this)">✕</button></div>
+                <div class="form-grid">
+                  <div class="form-group"><label>Institution</label><input type="text" placeholder="University Name" oninput="updatePreview()"/></div>
+                  <div class="form-group"><label>Degree & Field</label><input type="text" placeholder="B.Tech Computer Science" oninput="updatePreview()"/></div>
+                  <div class="form-group"><label>Start</label><input type="text" placeholder="Jun 2021" oninput="updatePreview()"/></div>
+                  <div class="form-group"><label>End</label><input type="text" placeholder="May 2025" oninput="updatePreview()"/></div>
+                  <div class="form-group"><label>GPA (optional)</label><input type="text" placeholder="8.5 / 10" oninput="updatePreview()"/></div>
+                  <div class="form-group"><label>Relevant Coursework</label><input type="text" placeholder="Data Structures, OS, Networks" oninput="updatePreview()"/></div>
+                </div>
+              </div>
+              <button class="add-entry-btn" onclick="addEducationEntry()">+ Add Education</button>
+            </div>
+          </div>
+
+          <!-- SKILLS -->
+          <div class="section-card draggable" draggable="true" data-section="skills">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="drag-handle">⠿</span>
+              <span class="section-icon">⚡</span>
+              <span class="section-title">Skills</span>
+              <span class="section-hint ats-tip">ATS Priority</span>
+              <div class="section-actions">
+                <button class="del-btn" onclick="deleteSection(this)">🗑</button>
+                <span class="sep">|</span><span class="chevron">▾</span>
+              </div>
+            </div>
+            <div class="section-body">
+              <div class="skills-note">💡 Skills section placed high = higher ATS weighting. List both acronym and full form (e.g. "ML (Machine Learning)").</div>
+              <div class="form-grid">
+                <div class="form-group full"><label>Technical Skills</label><input type="text" id="sk-tech" placeholder="Python, C++, React, Node.js, Docker, AWS" oninput="updatePreview(); updateSkillChips('sk-tech','tech-chips')"/></div>
+                <div id="tech-chips" class="chip-preview"></div>
+                <div class="form-group full"><label>Tools & Platforms</label><input type="text" id="sk-tools" placeholder="Git, JIRA, Figma, VS Code, Postman" oninput="updatePreview()"/></div>
+                <div class="form-group full"><label>Soft Skills</label><input type="text" id="sk-soft" placeholder="Problem Solving, Leadership, Communication" oninput="updatePreview()"/></div>
+                <div class="form-group full"><label>Languages</label><input type="text" id="sk-lang" placeholder="English (Fluent), Hindi (Native)" oninput="updatePreview()"/></div>
+              </div>
+              <button class="ai-bullet-btn" onclick="aiSuggestSkills()">✦ AI: Suggest Missing Skills</button>
+            </div>
+          </div>
+
+          <!-- PROJECTS -->
+          <div class="section-card draggable" draggable="true" data-section="projects">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="drag-handle">⠿</span>
+              <span class="section-icon">🚀</span>
+              <span class="section-title">Projects</span>
+              <div class="section-actions">
+                <button class="del-btn" onclick="deleteSection(this)">🗑</button>
+                <span class="sep">|</span><span class="chevron">▾</span>
+              </div>
+            </div>
+            <div class="section-body" id="projectEntries">
+              <div class="entry-block">
+                <div class="entry-header"><span class="entry-num">Project #1</span><button class="remove-entry-btn" onclick="removeEntry(this)">✕</button></div>
+                <div class="form-grid">
+                  <div class="form-group"><label>Project Name</label><input type="text" placeholder="e.g. AI Scholarship Finder" oninput="updatePreview()"/></div>
+                  <div class="form-group"><label>Role</label><input type="text" placeholder="Individual / Team Lead" oninput="updatePreview()"/></div>
+                  <div class="form-group"><label>Tech Stack</label><input type="text" placeholder="Python, React, PostgreSQL" oninput="updatePreview()"/></div>
+                  <div class="form-group"><label>Date / Duration</label><input type="text" placeholder="Jan 2024 – Present" oninput="updatePreview()"/></div>
+                  <div class="form-group"><label>GitHub Link</label><input type="text" placeholder="github.com/..." oninput="updatePreview()"/></div>
+                  <div class="form-group full"><label>Impact Description</label><textarea rows="3" placeholder="Describe what you built and measurable impact. e.g. Built X using Y that helped Z users achieve W result, reducing time by 40%." oninput="updatePreview()"></textarea></div>
+                </div>
+              </div>
+              <button class="add-entry-btn" onclick="addProjectEntry()">+ Add Project</button>
+            </div>
+          </div>
+
+          <!-- CERTIFICATIONS -->
+          <div class="section-card draggable" draggable="true" data-section="certifications">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="drag-handle">⠿</span>
+              <span class="section-icon">🏆</span>
+              <span class="section-title">Certifications</span>
+              <div class="section-actions">
+                <button class="del-btn" onclick="deleteSection(this)">🗑</button>
+                <span class="sep">|</span><span class="chevron">▾</span>
+              </div>
+            </div>
+            <div class="section-body" id="certEntries">
+              <div class="entry-block">
+                <div class="entry-header"><span class="entry-num">Cert #1</span><button class="remove-entry-btn" onclick="removeEntry(this)">✕</button></div>
+                <div class="form-grid">
+                  <div class="form-group"><label>Certificate Name</label><input type="text" placeholder="AWS Certified Developer" oninput="updatePreview()"/></div>
+                  <div class="form-group"><label>Issuing Organization</label><input type="text" placeholder="Amazon Web Services" oninput="updatePreview()"/></div>
+                  <div class="form-group"><label>Date Issued</label><input type="text" placeholder="Mar 2024" oninput="updatePreview()"/></div>
+                  <div class="form-group"><label>Credential ID / URL</label><input type="text" placeholder="Optional" oninput="updatePreview()"/></div>
+                </div>
+              </div>
+              <button class="add-entry-btn" onclick="addCertEntry()">+ Add Certification</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== CUSTOMIZE TEMPLATE TAB ===== -->
+      <div class="tab-content" id="tab-customize">
+        <div class="panel-header"><h1>Style & Template</h1><button class="add-section-btn" onclick="fitToPage()">⊞ Fit to Page</button></div>
+        <div class="sections-list">
+
+          <div class="section-card"><div class="section-header" onclick="toggleSection(this)"><span class="section-icon">🗂</span><span class="section-title">Choose Template</span><span class="chevron">▾</span></div>
+          <div class="section-body">
+            <div class="template-grid">
+              <div class="template-thumb active" onclick="selectTemplate(this,'classic')"><div class="t-preview classic"></div><span>Classic ATS</span></div>
+              <div class="template-thumb" onclick="selectTemplate(this,'modern')"><div class="t-preview modern"></div><span>Modern</span></div>
+              <div class="template-thumb" onclick="selectTemplate(this,'sidebar')"><div class="t-preview sidebar"></div><span>Sidebar</span></div>
+              <div class="template-thumb" onclick="selectTemplate(this,'technical')"><div class="t-preview technical"></div><span>Technical</span></div>
+            </div>
+          </div></div>
+
+          <div class="section-card"><div class="section-header" onclick="toggleSection(this)"><span class="section-icon">🎨</span><span class="section-title">Colors & Fonts</span><span class="chevron">▾</span></div>
+          <div class="section-body">
+            <div class="form-grid">
+              <div class="form-group"><label>Accent Color</label><input type="color" id="accentColor" value="#1a1a2e" onchange="applyColor()"/></div>
+              <div class="form-group"><label>Font Family</label>
+                <select id="fontFamily" onchange="applyFont()">
+                  <option value="'Inter', sans-serif">Inter</option>
+                  <option value="'Times New Roman',serif">Times New Roman</option>
+                  <option value="'Georgia',serif">Georgia</option>
+                  <option value="'DM Sans',sans-serif">DM Sans</option>
+                  <option value="'Calibri',sans-serif">Calibri</option>
+                  <option value="'Arial',sans-serif">Arial</option>
+                </select>
+              </div>
+            </div>
+          </div></div>
+
+          <div class="section-card"><div class="section-header" onclick="toggleSection(this)"><span class="section-icon">📐</span><span class="section-title">Spacing & Size</span><span class="chevron">▾</span></div>
+          <div class="section-body">
+            <div class="slider-group"><label>Font Size <span id="fontSizeVal">11px</span></label><input type="range" min="9" max="14" value="11" oninput="document.getElementById('fontSizeVal').textContent=this.value+'px'; applyFontSize(this.value)"/></div>
+            <div class="slider-group"><label>Line Spacing <span id="lineSpaceVal">1.4</span></label><input type="range" min="10" max="20" value="14" oninput="document.getElementById('lineSpaceVal').textContent=(this.value/10).toFixed(1); applyLineSpacing(this.value/10)"/></div>
+            <div class="slider-group"><label>Margin <span id="marginVal">28px</span></label><input type="range" min="16" max="48" value="28" oninput="document.getElementById('marginVal').textContent=this.value+'px'; applyMargin(this.value)"/></div>
+          </div></div>
+
+          <div class="section-card"><div class="section-header" onclick="toggleSection(this)"><span class="section-icon">⊞</span><span class="section-title">Section Order</span><span class="chevron">▾</span></div>
+          <div class="section-body">
+            <p style="font-size:12px;color:var(--text-secondary);margin-bottom:10px">Drag sections in the Edit tab to reorder. ATS-recommended order shown below:</p>
+            <div class="order-list">
+              <div class="order-item">1. Contact Info</div>
+              <div class="order-item ats-tip">2. Professional Summary ← ATS Reads First</div>
+              <div class="order-item ats-tip">3. Skills ← ATS Priority in 2025</div>
+              <div class="order-item">4. Work Experience</div>
+              <div class="order-item">5. Projects</div>
+              <div class="order-item">6. Education</div>
+              <div class="order-item">7. Certifications</div>
+            </div>
+          </div></div>
+
+        </div>
+      </div>
+
+      <!-- ===== AI CHAT TAB ===== -->
+      <div class="tab-content" id="tab-ai">
+        <div class="panel-header">
+          <h1>AI Resume Coach</h1>
+          <div class="ai-model-badge" id="aiBadge">Connect AI Key</div>
+        </div>
+        <div class="ai-context-bar">
+          <span>🔗 AI has context of your current resume</span>
+          <button onclick="clearChat()">Clear Chat</button>
+        </div>
+        <div class="ai-chat-wrapper">
+          <div class="chat-messages" id="chatMessages">
+            <div class="chat-bubble ai">
+              <span class="ai-star">✦</span>
+              Hi! I'm your AI Resume Coach powered by Claude. I have full context of your resume. I can help you:<br/><br/>
+              • Rewrite weak bullet points with strong action verbs<br/>
+              • Tailor your resume for a specific job description<br/>
+              • Suggest missing keywords for ATS optimization<br/>
+              • Write or improve your professional summary<br/>
+              • Analyze your resume against 2025 ATS standards<br/><br/>
+              What would you like to work on?
+            </div>
+            <div class="quick-replies">
+              <button onclick="quickReply('Rewrite my bullet points to be more impactful')">Improve bullet points</button>
+              <button onclick="quickReply('Write a professional summary for me')">Write my summary</button>
+              <button onclick="quickReply('What keywords am I missing for a software engineer role?')">Missing keywords</button>
+              <button onclick="quickReply('Full ATS audit of my resume')">Full ATS audit</button>
+            </div>
+          </div>
+          <div class="chat-input-area">
+            <textarea id="chatInput" rows="2" placeholder="Ask me anything about your resume..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}"></textarea>
+            <button class="send-btn" onclick="sendChat()">Send ↗</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== COVER LETTER TAB ===== -->
+      <div class="tab-content" id="tab-cover">
+        <div class="panel-header">
+          <h1>✉️ Cover Letter Generator</h1>
+          <span style="font-size:12px;color:var(--text-muted);font-family:'DM Sans',sans-serif;">AI-powered · Tailored to the job</span>
+        </div>
+        <div class="cover-split">
+          <div class="cover-inputs">
+            <div class="cover-card">
+              <h3>Job Details</h3>
+              <div class="form-group"><label>Company Name</label><input type="text" id="cl-company" placeholder="Google, Microsoft, Startup..."/></div>
+              <div class="form-group"><label>Role / Position</label><input type="text" id="cl-role" placeholder="Software Engineer, Product Manager..."/></div>
+              <div class="form-group"><label>Your Name</label><input type="text" id="cl-name" placeholder="Auto-filled from resume"/></div>
+              <div class="form-group"><label>Tone</label>
+                <select id="cl-tone" class="cl-select">
+                  <option value="professional">Professional &amp; Confident</option>
+                  <option value="enthusiastic">Enthusiastic &amp; Energetic</option>
+                  <option value="concise">Concise &amp; Direct</option>
+                  <option value="creative">Creative &amp; Personable</option>
+                </select>
+              </div>
+              <div class="form-group"><label>Job Description <span style="color:var(--text-muted);font-size:11px;">(paste for best results)</span></label>
+                <textarea id="cl-jd" rows="9" placeholder="Paste the full job description here. The AI will extract requirements and tailor your letter to exactly match what they're looking for..."></textarea>
+              </div>
+              <button class="cl-generate-btn" id="clGenerateBtn" onclick="generateCoverLetter()">
+                <span id="clBtnText">✦ Generate Cover Letter</span>
+              </button>
+            </div>
+            <div class="cover-card" style="margin-top:12px;">
+              <h3>📈 ATS Score History</h3>
+              <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">Your score improvements this session</p>
+              <div id="scoreHistoryChart" class="score-history-chart">
+                <div class="sh-empty">Recalculate ATS a few times to see progress</div>
+              </div>
+            </div>
+          </div>
+          <div class="cover-output-wrap">
+            <div class="cover-output-header">
+              <span id="clOutputLabel" style="font-size:13px;color:var(--text-muted);">Cover letter will appear here...</span>
+              <div class="cover-output-actions" id="clOutputActions" style="display:none;">
+                <button onclick="copyCoverLetter()" class="cl-action-btn">📋 Copy</button>
+                <button onclick="downloadCoverLetter()" class="cl-action-btn">⬇ Download .txt</button>
+              </div>
+            </div>
+            <div id="coverLetterOutput" class="cover-letter-paper" contenteditable="true" spellcheck="true">
+              <div class="cl-placeholder">
+                <div style="font-size:44px;margin-bottom:14px;">✉️</div>
+                <div style="font-size:15px;font-weight:600;margin-bottom:8px;color:#374151;">Your cover letter will appear here</div>
+                <div style="font-size:12.5px;color:#9ca3af;">Fill in job details on the left → click Generate</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== ATS SCORE TAB ===== -->
+      <div class="tab-content" id="tab-ats">
+        <div class="panel-header"><h1>ATS Score & Analysis</h1><button class="icon-btn" onclick="recalcATS()">↻ Recalculate</button></div>
+        <div class="ats-wrapper">
+
+          <!-- Overall Score -->
+          <div class="ats-score-card">
+            <div class="ats-circle-wrap">
+              <svg class="ats-circle" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#1c2136" stroke-width="10"/>
+                <circle cx="60" cy="60" r="50" fill="none" stroke="url(#scoreGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="314" id="scoreCircle" stroke-dashoffset="88" transform="rotate(-90 60 60)"/>
+                <defs><linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#e879a0"/></linearGradient></defs>
+              </svg>
+              <div class="ats-score-center">
+                <span class="ats-big-num" id="atsBigNum">72</span>
+                <span class="ats-big-lbl">/ 100</span>
+              </div>
+            </div>
+            <div class="ats-score-info">
+              <div class="ats-rating" id="atsRating">Good</div>
+              <p class="ats-desc">Your resume passes basic ATS filters but has room for improvement. Fix the issues below to increase your interview callback rate.</p>
+              <div class="ats-breakdown">
+                <div class="ats-row"><span>Contact Info</span><div class="mini-bar"><div class="mini-fill" style="width:95%;background:#22c55e"></div></div><span>95%</span></div>
+                <div class="ats-row"><span>Keywords</span><div class="mini-bar"><div class="mini-fill" style="width:60%;background:#f59e0b" id="kwBar"></div></div><span id="kwPct">60%</span></div>
+                <div class="ats-row"><span>Formatting</span><div class="mini-bar"><div class="mini-fill" style="width:85%;background:#22c55e"></div></div><span>85%</span></div>
+                <div class="ats-row"><span>Impact Bullets</span><div class="mini-bar"><div class="mini-fill" style="width:55%;background:#ef4444" id="impBar"></div></div><span id="impPct">55%</span></div>
+                <div class="ats-row"><span>Summary</span><div class="mini-bar"><div class="mini-fill" style="width:40%;background:#ef4444" id="sumBar"></div></div><span id="sumPct">40%</span></div>
+                <div class="ats-row"><span>Section Order</span><div class="mini-bar"><div class="mini-fill" style="width:80%;background:#22c55e"></div></div><span>80%</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Issues -->
+          <div class="issues-panel">
+            <h3>Issues to Fix</h3>
+            <div class="action-tabs">
+              <button class="action-tab active" onclick="filterATS('error',this)">🔴 Critical <span class="badge" id="errBadge">3</span></button>
+              <button class="action-tab" onclick="filterATS('warning',this)">🟡 Warnings <span class="badge" id="warnBadge">4</span></button>
+              <button class="action-tab" onclick="filterATS('pass',this)">🟢 Passing <span class="badge" id="passBadge">8</span></button>
+            </div>
+            <div id="atsIssues"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== JOB FIT TAB ===== -->
+      <div class="tab-content" id="tab-optimize">
+        <div class="panel-header"><h1>Job Fit Optimizer</h1></div>
+        <div class="optimize-wrapper">
+          <div class="optimize-card">
+            <h3>🎯 Paste Target Job Description</h3>
+            <p class="optimize-hint">Our AI will extract requirements, compare with your resume, show keyword gaps, and rewrite sections to maximize your match score.</p>
+            <textarea id="jobDesc" rows="9" placeholder="Paste the full job description here...
+
+We are looking for a Senior Software Engineer with:
+• 3+ years of Python and REST API development
+• Experience with Docker, Kubernetes, and AWS
+• Strong knowledge of agile methodologies
+• Ability to lead cross-functional engineering teams..."></textarea>
+            <button class="optimize-btn" onclick="analyzeJobFit()">🤖 Analyze with AI →</button>
+          </div>
+
+          <div id="jobFitResults" style="display:none">
+            <div class="match-overview">
+              <div class="match-score-big">
+                <span id="matchPct">45</span><span>%</span>
+              </div>
+              <div class="match-info">
+                <strong id="matchLabel">Partial Match</strong>
+                <p id="matchDesc">You match some requirements but are missing key skills. Fix the gaps below to maximize your chances.</p>
+              </div>
+            </div>
+            <div class="keywords-card">
+              <h3>🔑 Keyword Analysis</h3>
+              <div class="kw-legend"><span class="chip matched">✓ Found in resume</span><span class="chip missing">✗ Missing</span></div>
+              <div class="keyword-chips" id="keywordChips"></div>
+            </div>
+            <div class="ai-suggestions-card" id="aiSuggestionsCard">
+              <h3>✦ AI Rewrite Suggestions</h3>
+              <div id="aiSuggestions"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== CHECKLIST TAB ===== -->
+      <div class="tab-content" id="tab-check">
+        <div class="panel-header"><h1>2025 ATS Checklist</h1><div class="checklist-score"><span id="checkScore">0</span>/20 Complete</div></div>
+        <div class="checklist-wrapper" id="checklistWrapper"></div>
+      </div>
+
+    </main>
+
+    <!-- DRAG HANDLE -->
+    <div id="panelResizer" class="panel-resizer" title="Drag to resize panels">
+      <div class="resizer-grip"></div>
+    </div>
+
+    <!-- RESUME PREVIEW PANEL -->
+    <aside class="preview-panel" id="previewPanel">
+      <div class="preview-header">
+        <div style="display:flex; align-items:center; gap: 10px;">
+          <input class="resume-name-input" id="resumeNameInput" value="My_Resume" style="width:110px;" />
+          <div class="view-toggle" style="display:flex; background:rgba(255,255,255,0.08); border-radius:6px; padding:2px; gap:2px;">
+            <button id="btnViewDocx" onclick="switchViewMode('docx')" style="display:none; background:transparent; color:#888; border:none; padding:4px 9px; font-size:11px; cursor:pointer; border-radius:4px; transition:0.2s;">✏️ Direct Edit</button>
+            <button id="btnViewParsed" class="active" onclick="switchViewMode('parsed')" style="background:var(--purple); color:#fff; border:none; padding:4px 9px; font-size:11px; cursor:pointer; border-radius:4px; transition:0.2s;">ATS Template</button>
+            <button id="btnViewOriginal" onclick="switchViewMode('original')" style="background:transparent; color:#888; border:none; padding:4px 9px; font-size:11px; cursor:pointer; border-radius:4px; transition:0.2s;">Original PDF</button>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="page-nav"><span class="page-pill">1</span> / 1</div>
+          <button class="fit-btn" onclick="fitToPage()">⊞ Fit</button>
+        </div>
+      </div>
+      <div class="resume-sheet" id="resumeSheet">
+        <div class="resume-content template-classic" id="resumeContent" style="font-family:'Inter',sans-serif">
+          <div id="r-empty-state" style="text-align:center; padding-top: 100px; color: #aaa; font-family: 'DM Sans', sans-serif; font-size: 14px;">Your resume preview will appear here</div>
+          <div id="r-content-wrap" style="display:none;">
+            <div class="r-aside">
+                <div class="r-name" id="r-name">Your Name</div>
+                <div class="r-title" id="r-title"></div>
+                <div class="r-contact" id="r-contact">email@example.com</div>
+                <div class="r-divider"></div>
+                <div id="r-skills-section">
+                  <div class="rst">SKILLS</div>
+                  <div id="r-skills"></div>
+                </div>
+            </div>
+            <div class="r-main">
+                <div id="r-summary-section">
+                  <div class="rst">PROFESSIONAL SUMMARY</div>
+                  <div class="r-summary" id="r-summary">Add your professional summary...</div>
+                </div>
+                <div id="r-experience-section">
+                  <div class="rst">EXPERIENCE</div>
+                  <div id="r-experience"></div>
+                </div>
+                <div id="r-projects-section">
+                  <div class="rst">PROJECTS</div>
+                  <div id="r-projects"></div>
+                </div>
+                <div id="r-education-section">
+                  <div class="rst">EDUCATION</div>
+                  <div id="r-education"></div>
+                </div>
+            </div>
+          </div>
+        </div>
+        <!-- DOCX Native Editor -->
+        <div id="docxEditorWrap" style="display:none;">
+          <div class="docx-editor-hint">✏️ Click any text to edit directly &nbsp;•&nbsp; Changes reflect instantly on ATS score</div>
+          <div id="docxEditor"
+            contenteditable="true"
+            spellcheck="true"
+            class="docx-editor-body"
+            oninput="onDocxEdit()"
+          ></div>
+        </div>
+
+        <!-- Original File View Container -->
+        <div id="originalView" style="display:none; width:100%; height:100%; min-height:800px;">
+          <iframe id="originalPdfFrame" style="width:100%; height:100%; border:none; border-radius: 4px; background:#fff; min-height:800px;"></iframe>
+          <div id="originalTextContent" style="display:none; width:100%; height: 100%; background:#fff; padding:30px; white-space:pre-wrap; font-family:monospace; font-size:12px; overflow-y:auto; border-radius: 4px; min-height:800px; color:#111;"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- DASHBOARD MODAL -->
+  <div class="modal-overlay" id="dashboardModal" style="display:none">
+    <div class="modal wide">
+      <div class="modal-header">
+        <div class="logo-mark">🚀 ResumeRocket</div>
+        <button onclick="document.getElementById('dashboardModal').style.display='none'">✕</button>
+      </div>
+      <div class="modal-body">
+        <h2>My Resumes</h2>
+        <div class="resume-cards">
+          <div class="resume-card active-card">
+            <div class="rc-icon">📄</div>
+            <div class="rc-info"><strong id="dashResumeName">My_Resume</strong><span>Last edited: Just now</span></div>
+            <span class="rc-badge">Active</span>
+          </div>
+          <div class="resume-card add-new" onclick="goToLanding()">
+            <div class="rc-icon">➕</div>
+            <div class="rc-info"><strong>Create or Upload New</strong><span>Start fresh or upload existing</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD SECTION MODAL -->
+  <div class="modal-overlay" id="addSectionModal" style="display:none">
+    <div class="modal">
+      <div class="modal-header"><h2>Add Section</h2><button onclick="document.getElementById('addSectionModal').style.display='none'">✕</button></div>
+      <div class="modal-body">
+        <div class="section-options">
+          <button class="section-opt" onclick="addCustomSection('Awards','🥇')">🥇 Awards & Honors</button>
+          <button class="section-opt" onclick="addCustomSection('Publications','📰')">📰 Publications</button>
+          <button class="section-opt" onclick="addCustomSection('Volunteer Work','🤝')">🤝 Volunteer Work</button>
+          <button class="section-opt" onclick="addCustomSection('Languages','🌐')">🌐 Languages</button>
+          <button class="section-opt" onclick="addCustomSection('Hobbies','🎯')">🎯 Interests</button>
+          <button class="section-opt" onclick="addCustomSection('Custom Section','🧩')">🧩 Custom Section</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end appScreen -->
+
+<script src="app.js"></script>
+</body>
+</html>
